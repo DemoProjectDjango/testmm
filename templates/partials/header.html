@@ -1,95 +1,60 @@
-<header data-theme="{{ nav.appearance.header.theme }}" data-tone="{{ nav.appearance.header.tone }}" data-layout="{{ nav.appearance.header.layout }}"{{# unless nav.appearance.header.sticky }} data-sticky="false"{{/ unless }}
-        data-style="{{ nav.appearance.header.style }}"{{# if nav.appearance.header.transparent }} data-transparent="true"{{/ if }}{{# if nav.appearance.header.shrink }} data-shrink="true"{{/ if }} data-scrolled="false"
-        class="site-header group/header sticky top-0 z-50 transition-[background-color,border-color] duration-300
-               data-[sticky=false]:relative
-               data-[transparent=true]:fixed data-[transparent=true]:inset-x-0 data-[transparent=true]:data-[sticky=false]:absolute
-               data-[style=bar]:border-b data-[style=bar]:border-zinc-200/70 data-[style=bar]:bg-white/80 data-[style=bar]:backdrop-blur-xl data-[style=bar]:backdrop-saturate-150
-               data-[style=bar]:data-[theme=brand]:border-white/10 data-[style=bar]:data-[theme=brand]:bg-brand
-               data-[style=bar]:data-[theme=dark]:border-white/10 data-[style=bar]:data-[theme=dark]:bg-zinc-950/85
-               data-[style=bar]:data-[transparent=true]:data-[scrolled=false]:border-transparent data-[style=bar]:data-[transparent=true]:data-[scrolled=false]:bg-transparent
-               data-[style=bar]:data-[transparent=true]:data-[scrolled=false]:backdrop-blur-none
-               data-[style=floating]:px-3 data-[style=floating]:pt-3 sm:data-[style=floating]:px-5">
-  <div class="mx-auto flex h-16 w-full max-w-7xl items-center gap-6 px-5 sm:px-8 transition-[height,background-color,border-color,box-shadow] duration-300
-              group-data-[shrink=true]/header:group-data-[scrolled=true]/header:h-12
-              group-data-[style=floating]/header:rounded-2xl group-data-[style=floating]/header:border group-data-[style=floating]/header:border-zinc-200/80
-              group-data-[style=floating]/header:bg-white/85 group-data-[style=floating]/header:shadow-lg group-data-[style=floating]/header:shadow-zinc-950/5
-              group-data-[style=floating]/header:backdrop-blur-xl
-              group-data-[style=floating]/header:group-data-[theme=brand]/header:border-white/10 group-data-[style=floating]/header:group-data-[theme=brand]/header:bg-brand
-              group-data-[style=floating]/header:group-data-[theme=dark]/header:border-white/10 group-data-[style=floating]/header:group-data-[theme=dark]/header:bg-zinc-950/85
-              group-data-[style=floating]/header:group-data-[transparent=true]/header:group-data-[scrolled=false]/header:border-transparent
-              group-data-[style=floating]/header:group-data-[transparent=true]/header:group-data-[scrolled=false]/header:bg-transparent
-              group-data-[style=floating]/header:group-data-[transparent=true]/header:group-data-[scrolled=false]/header:shadow-none
-              group-data-[style=floating]/header:group-data-[transparent=true]/header:group-data-[scrolled=false]/header:backdrop-blur-none">
-    <a href="/" class="inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-xl text-[1.08rem] font-bold tracking-tight text-zinc-950 no-underline transition-opacity hover:opacity-80 group-data-[tone=dark]/header:text-white">
-      {{# if nav.appearance.header.logo }}<img src="{{ nav.appearance.header.logo }}" alt="{{ site.brand.logoText }}" class="block h-8 w-auto max-w-52 object-contain">{{ else }}
-      {{# if site.brand.logoMark }}<img src="{{ site.brand.logoMark }}" alt="" width="32" height="32" class="size-8 rounded-[0.6rem] shadow-sm shadow-brand/30 ring-1 ring-black/5">{{/ if }}
-      {{ site.brand.logoText }}{{/ if }}
-    </a>
-
-    <button type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"
-            class="group/toggle ml-auto inline-flex size-11 flex-col items-center justify-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/80 shadow-sm shadow-zinc-950/5 transition hover:bg-zinc-100
-                   group-data-[tone=dark]/header:border-white/20 group-data-[tone=dark]/header:bg-white/5 group-data-[tone=dark]/header:hover:bg-white/10 lg:hidden">
-      <span class="block h-0.5 w-5 rounded-full bg-zinc-900 transition-transform duration-300 group-aria-expanded/toggle:translate-y-1 group-aria-expanded/toggle:rotate-45 group-data-[tone=dark]/header:bg-white"></span>
-      <span class="block h-0.5 w-5 rounded-full bg-zinc-900 transition-transform duration-300 group-aria-expanded/toggle:-translate-y-1 group-aria-expanded/toggle:-rotate-45 group-data-[tone=dark]/header:bg-white"></span>
-    </button>
-
-    <nav id="primary-nav" data-open="false" aria-label="Primary"
-         class="ml-auto lg:group-data-[layout=center]/header:flex-1 lg:group-data-[layout=left]/header:flex-1
-                max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:max-h-[calc(100dvh-4rem)]
-                max-lg:group-data-[style=floating]/header:inset-x-3 max-lg:group-data-[style=floating]/header:mt-2
-                max-lg:group-data-[style=floating]/header:rounded-2xl max-lg:group-data-[style=floating]/header:border sm:max-lg:group-data-[style=floating]/header:inset-x-5
-                max-lg:overflow-y-auto max-lg:rounded-b-3xl max-lg:border-b max-lg:border-zinc-200 max-lg:bg-white max-lg:px-6
-                max-lg:pb-8 max-lg:pt-3 max-lg:shadow-2xl max-lg:shadow-zinc-950/10 max-lg:backdrop-blur-xl max-lg:data-[open=false]:hidden
-                max-lg:group-data-[theme=brand]/header:border-white/10 max-lg:group-data-[theme=brand]/header:bg-brand
-                max-lg:group-data-[theme=dark]/header:border-white/10 max-lg:group-data-[theme=dark]/header:bg-zinc-950">
-      <ul class="flex items-center gap-1 max-lg:flex-col max-lg:items-stretch max-lg:gap-0">
-        {{# each nav.header.items }}
-        <li class="group relative lg:group-data-[layout=center]/header:first:ml-auto">
-          {{# if url }}<a href="{{ url }}"{{{ ariaCurrent }}}{{ else }}<button type="button" aria-haspopup="true"{{/ if }}
-             class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium
-                    text-zinc-600 no-underline transition-colors hover:bg-zinc-100/80 hover:text-zinc-950
-                    aria-[current=page]:bg-brand/10 aria-[current=page]:text-brand
-                    group-data-[tone=dark]/header:text-white/75 group-data-[tone=dark]/header:hover:bg-white/10
-                    group-data-[tone=dark]/header:hover:text-white group-data-[tone=dark]/header:aria-[current=page]:bg-white/10
-                    group-data-[tone=dark]/header:aria-[current=page]:text-white
-                    max-lg:flex max-lg:min-h-12 max-lg:w-full max-lg:rounded-none max-lg:border-b max-lg:border-zinc-100 max-lg:px-0 max-lg:py-3.5
-                    max-lg:text-[1.05rem] max-lg:hover:bg-transparent max-lg:aria-[current=page]:bg-transparent
-                    max-lg:group-data-[tone=dark]/header:border-white/10">
-            {{ label }}
-            {{# if hasChildren }}<svg viewBox="0 0 10 6" aria-hidden="true" class="size-2.5 opacity-50 transition-transform group-hover:rotate-180 max-lg:hidden"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{{/ if }}
-          {{# if url }}</a>{{ else }}</button>{{/ if }}
-          {{# if hasChildren }}
-          <ul class="lg:invisible lg:absolute lg:left-0 lg:top-full lg:z-50 lg:min-w-72 lg:translate-y-1 lg:rounded-2xl
-                     lg:border lg:border-zinc-200/80 lg:bg-white lg:p-2 lg:opacity-0 lg:shadow-2xl lg:shadow-zinc-950/10
-                     lg:ring-1 lg:ring-zinc-950/5 lg:transition lg:duration-200
-                     lg:group-hover:visible lg:group-hover:translate-y-0 lg:group-hover:opacity-100
-                     lg:group-focus-within:visible lg:group-focus-within:translate-y-0 lg:group-focus-within:opacity-100
-                     max-lg:pb-2 max-lg:pl-4">
-            {{# each children }}
-            <li>
-              <a href="{{ url }}" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-900 no-underline transition-colors hover:bg-zinc-50 max-lg:px-0 max-lg:py-2
-                                         max-lg:group-data-[tone=dark]/header:text-white/75 max-lg:group-data-[tone=dark]/header:hover:bg-transparent
-                                         max-lg:group-data-[tone=dark]/header:hover:text-white">
-                {{ label }}
-                {{# if description }}<span class="mt-0.5 block text-[0.8rem] font-normal text-zinc-500 max-lg:hidden">{{ description }}</span>{{/ if }}
-              </a>
-            </li>
-            {{/ each }}
-          </ul>
-          {{/ if }}
-        </li>
-        {{/ each }}
-        {{# if nav.header.cta }}
-        <li class="max-lg:mt-6 lg:ml-3 lg:group-data-[layout=center]/header:ml-auto lg:group-data-[layout=left]/header:ml-auto">
-          <a href="{{ nav.header.cta.url }}"
-             class="group/cta inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white no-underline shadow-md shadow-brand/25 transition hover:-translate-y-px hover:shadow-lg hover:shadow-brand/30 hover:brightness-110
-                    group-data-[tone=dark]/header:bg-white group-data-[tone=dark]/header:text-zinc-950 group-data-[tone=dark]/header:shadow-black/20 group-data-[tone=dark]/header:hover:bg-zinc-100
-                    max-lg:w-full max-lg:py-3">{{ nav.header.cta.label }}<svg viewBox="0 0 16 16" aria-hidden="true" class="size-3.5 transition-transform group-hover/cta:translate-x-0.5"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </li>
-        {{ else }}
-        <li role="presentation" class="hidden lg:group-data-[layout=center]/header:block lg:ml-auto"></li>
-        {{/ if }}
-      </ul>
-    </nav>
-  </div>
-</header>
+<!-- Copied from home.html by scripts/edit-page.js --with-header: fixed HTML, so the menu settings don't change it. Convert again, or restore the standard header, to change it. -->
+<div class="imported-chrome imp-js imp-page-trans-loaded imp-home imp-wp-singular imp-page-template-default imp-page imp-page-id-5792 imp-wp-theme-salient imp-material imp-wpb-js-composer imp-js-comp-ver-7.1 imp-vc_responsive imp-ocm-effect-wrap-inner imp-ocm-effect-wrap" lang="en-US" data-footer-reveal="false" data-footer-reveal-shadow="none" data-header-format="centered-menu" data-body-border="off" data-boxed-style="" data-header-breakpoint="1000" data-dropdown-style="minimal" data-cae="easeOutQuart" data-cad="700" data-megamenu-width="full-width" data-aie="zoom-out" data-ls="magnific" data-apte="standard" data-hhun="1" data-fancy-form-rcs="default" data-form-style="minimal" data-form-submit="regular" data-is="minimal" data-button-style="rounded_shadow" data-user-account-button="false" data-flex-cols="true" data-col-gap="default" data-header-inherit-rc="false" data-header-search="false" data-animated-anchors="true" data-ajax-transitions="true" data-full-width-header="false" data-slide-out-widget-area="true" data-slide-out-widget-area-style="slide-out-from-right" data-user-set-ocm="1" data-loading-animation="none" data-bg-header="true" data-responsive="1" data-ext-responsive="true" data-ext-padding="90" data-header-resize="0" data-header-color="custom" data-transparent-header="false" data-cart="false" data-remove-m-parallax="" data-remove-m-video-bgs="" data-m-animate="0" data-force-header-trans-color="light" data-smooth-scrolling="0" data-permanent-transparent="false" data-designed="copied" data-chrome-id="503ee39645" data-chrome-from="home.html" data-chrome-key="09671af41bf02aba">
+<link rel="stylesheet" href="/assets/css/imported/chrome-503ee39645.css">
+<div id="header-outer" data-has-menu="true" data-has-buttons="yes" data-header-button_style="default" data-using-pr-menu="false" data-mobile-fixed="1" data-ptnm="false" data-lhe="animated_underline" data-user-set-bg="#ffffff" data-format="centered-menu" data-permanent-transparent="false" data-megamenu-rt="1" data-remove-fixed="0" data-header-resize="0" data-cart="false" data-transparency-option="1" data-box-shadow="none" data-shrink-num="6" data-using-secondary="0" data-using-logo="1" data-logo-height="75" data-m-logo-height="24" data-padding="30" data-full-width="false" data-condense="false" class="imp-detached imp-at-top">
+<div id="search-outer" class="imp-nectar">
+	<div id="search">
+		<div class="imp-container">
+			 <div id="search-box">
+				 <div class="imp-inner-wrap">
+					 <div class="imp-col imp-span_12">
+						  <form role="search" action="https://momentum-worldwide.com/" method="GET">
+														 <input type="text" name="s" value="" aria-label="Search" placeholder="Search">
+						<span>Hit enter to search or ESC to close</span>
+												</form>
+					</div>
+				</div>
+			 </div>
+			 <div id="close"><a href="#"><span class="imp-screen-reader-text">Close Search</span>
+				<span class="imp-close-wrap"> <span class="imp-close-line imp-close-line1"></span> <span class="imp-close-line imp-close-line2"></span> </span>				 </a></div>
+		 </div>
+	</div>
+</div>
+<header id="top">
+	<div class="imp-container">
+		<div class="imp-row">
+			<div class="imp-col imp-span_3">
+								<a id="logo" href="/" data-supplied-ml-starting-dark="false" data-supplied-ml-starting="false" data-supplied-ml="false">
+					<img class="imp-stnd imp-skip-lazy imp-default-logo" width="6250" height="6250" alt="Momentum Worldwide" src="/assets/img/copied/momentum-worldwide.com/logo-black-transparent-946797a1.png">				</a>
+							</div>
+			<div class="imp-col imp-span_9 imp-col_last">
+									<div class="imp-nectar-mobile-only imp-mobile-header"><div class="imp-inner"></div></div>
+													<div class="imp-slide-out-widget-area-toggle imp-mobile-icon imp-slide-out-from-right" data-custom-color="false" data-icon-animation="simple-transform">
+						<div> <a href="#sidewidgetarea" role="button" aria-label="Navigation Menu" aria-expanded="false" class="imp-closed">
+							<span class="imp-screen-reader-text">Menu<i class="imp-lines-button imp-x2 imp-hover-effect"> <i class="imp-lines"></i> </i></span><span aria-hidden="true"> <i class="imp-lines-button imp-x2"> <i class="imp-lines"></i> </i> <i class="imp-lines-button imp-x2 imp-hover-effect"> <i class="imp-lines"></i> </i></span>
+						</a></div>
+					</div>
+									<nav style="">
+													<ul class="imp-sf-menu imp-sf-js-enabled imp-sf-arrows">
+								<li id="menu-item-5796" class="imp-menu-item imp-menu-item-type-post_type imp-menu-item-object-page imp-menu-item-home imp-current-menu-item imp-page_item imp-page-item-5792 imp-current_page_item imp-nectar-regular-menu-item imp-menu-item-5796"><a href="/" aria-current="page"><span class="imp-menu-title-text">Home</span></a></li>
+<li id="menu-item-5793" class="imp-menu-item imp-menu-item-type-post_type imp-menu-item-object-page imp-nectar-regular-menu-item imp-menu-item-5793"><a href="https://momentum-worldwide.com/about-us/"><span class="imp-menu-title-text">Meet The Team</span></a></li>
+<li id="menu-item-5935" class="imp-menu-item imp-menu-item-type-post_type imp-menu-item-object-page imp-nectar-regular-menu-item imp-menu-item-5935"><a href="https://momentum-worldwide.com/services/"><span class="imp-menu-title-text">Our Services</span></a></li>
+<li id="menu-item-5872" class="imp-menu-item imp-menu-item-type-post_type imp-menu-item-object-page imp-nectar-regular-menu-item imp-menu-item-5872"><a href="https://momentum-worldwide.com/blog/"><span class="imp-menu-title-text">Blog</span></a></li>
+<li id="menu-item-5795" class="imp-menu-item imp-menu-item-type-post_type imp-menu-item-object-page imp-nectar-regular-menu-item imp-menu-item-5795"><a href="https://momentum-worldwide.com/contact/"><span class="imp-menu-title-text">Contact Us</span></a></li>
+<li id="menu-item-6502" class="imp-menu-item imp-menu-item-type-post_type imp-menu-item-object-page imp-nectar-regular-menu-item imp-menu-item-6502"><a href="https://momentum-worldwide.com/careers/"><span class="imp-menu-title-text">Careers</span></a></li>
+							</ul>
+													<ul class="imp-buttons imp-sf-menu" data-user-set-ocm="1">
+								<li class="imp-slide-out-widget-area-toggle" data-icon-animation="simple-transform" data-custom-color="false"><div> <a href="#sidewidgetarea" aria-label="Navigation Menu" aria-expanded="false" role="button" class="imp-closed"> <span class="imp-screen-reader-text">Menu<i class="imp-lines-button imp-x2 imp-hover-effect"> <i class="imp-lines"></i> </i></span><span aria-hidden="true"> <i class="imp-lines-button imp-x2"> <i class="imp-lines"></i> </i> <i class="imp-lines-button imp-x2 imp-hover-effect"> <i class="imp-lines"></i> </i></span> </a> </div></li>
+							</ul>
+					</nav>
+					<div class="imp-logo-spacing" data-using-image="true"><img class="imp-hidden-logo" alt="Momentum Worldwide" width="6250" height="6250" src="/assets/img/copied/momentum-worldwide.com/logo-black-transparent-946797a1.png"></div>
+				</div>
+			</div>
+					</div>
+	</header>
+	<div class="imp-bg-color-stripe"></div></div>
+</div>
+<div data-chrome-spacer aria-hidden="true"></div>
+<a hidden data-chrome-page href="/"></a>
+<script>(function(){var me=document.currentScript,home=me.previousElementSibling,w=home.previousElementSibling,spacer=null;if(w&&w.hasAttribute('data-chrome-spacer')){spacer=w;w=w.previousElementSibling;}var source=function(){return document.querySelector('.imported-page[data-chrome-source="503ee39645"]');};function size(){if(!spacer||window.scrollY>40)return;var b=0;Array.prototype.forEach.call(w.querySelectorAll('*'),function(e){var p=getComputedStyle(e).position;if(p!=='fixed'&&!(p==='absolute'&&(e.offsetParent===document.body||e.offsetParent===null)))return;var r=e.getBoundingClientRect();if(!r.height||r.left>=innerWidth||r.right<=0||r.top>120)return;if(r.bottom>b)b=r.bottom;});spacer.style.height=Math.ceil(b)+'px';}size();addEventListener('load',size);addEventListener('resize',size);document.addEventListener('DOMContentLoaded',function(){if(source())return;Array.prototype.forEach.call(w.querySelectorAll('a[href^="#"]'),function(a){var id=a.getAttribute('href').slice(1);if(id&&!document.querySelector('[id="'+id.replace(/["\\]/g,'\\$&')+'"]'))a.setAttribute('href',home.getAttribute('href')+'#'+id);});});})();</script>
+<script>(function(){var w=document.currentScript.previousElementSibling;while(w&&!w.classList.contains('imported-chrome'))w=w.previousElementSibling;if(!w)return;var cur=/(^|[-_])current([-_]|$)|^(imp-)?(active|is-active|is-current)$/i;var path=function(h){try{var u=new URL(h,location.href);if(u.host!==location.host)return null;return u.pathname.replace(/index\.html$/,'').replace(/\.html$/,'').replace(/\/$/,'')||'/';}catch(e){return null;}};var here=path(location.href);var states={};Array.prototype.forEach.call(w.querySelectorAll('[class]'),function(e){Array.prototype.slice.call(e.classList).forEach(function(c){if(cur.test(c)){(states[e.tagName]=states[e.tagName]||{})[c]=1;e.classList.remove(c);}});});Array.prototype.forEach.call(w.querySelectorAll('[aria-current]'),function(e){e.removeAttribute('aria-current');});Array.prototype.forEach.call(w.querySelectorAll('a[href]'),function(a){var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||path(h)!==here)return;a.setAttribute('aria-current','page');for(var e=a;e&&e!==w;e=e.parentElement){var s=states[e.tagName];if(s&&e!==a&&e.tagName!=='LI')continue;if(s)Object.keys(s).forEach(function(c){e.classList.add(c);});if(e.tagName==='LI')break;}});})();</script>

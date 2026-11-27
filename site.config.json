@@ -3,8 +3,8 @@
   "shortName": "TestMM",
   "url": "https://example.com",
   "tagline": "",
-  "footerTagline": "",
-  "description": "",
+  "footerTagline": "A landing site.",
+  "description": "A landing site.",
   "language": "en",
   "locale": "en_US",
   "foundedYear": "",
@@ -13,8 +13,8 @@
     "logoText": "TestMM",
     "logo": "",
     "logoDark": "",
-    "logoMark": "/assets/img/logo-mark.svg",
-    "favicon": "",
+    "logoMark": "/assets/img/brand/mark.svg",
+    "favicon": "/assets/img/brand/mark.svg",
     "defaultOgImage": "/assets/img/og-default.svg"
   },
   "contact": {
