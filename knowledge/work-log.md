@@ -12,3 +12,5 @@ Written automatically: one line per change Claude made to this site that was kep
   - Saved the imported CSS (1621 rules) scoped to this page at assets/css/imported/home.css and set it as the page's stylesheet.
   - Set frontmatter fields title, description, metaTitle, metaDescription and focusKeyword, and added hideCta plus the inline script entry.
   - Added scriptHtmlClass, scriptBodyClass and scriptRemoved fields to carry the imported page's classes and removed selectors.
+- 2026-11-27 · owner:edit-text · content/pages/home.md · The owner changed text on the site
+  - “Nothing is more important than the success of our clients” → “Nothing is more important than the success of our client”
